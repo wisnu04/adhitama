@@ -1,0 +1,47 @@
+// ============================================================
+// Adhitama Enterprise Rental ERP — Prisma Schema
+// Version: 1.0
+//
+// DATABASE_DESIGN.md compliance:
+//   - PostgreSQL datasource
+//   - UUID primary keys
+//   - Multi-tenant ready
+//   - Soft delete ready (deletedAt)
+//   - Immutable ledger ready (StockMovement, Payment, AuditLog)
+//
+// Model definitions are added per phase:
+//   Phase 2 (Auth)       : Tenant, User, Role, Permission,
+//                          RolePermission, Session, AuditLog
+//   Phase 4 (Customer)   : Customer
+//   Phase 5 (Inventory)  : ItemCategory, Item, Warehouse,
+//                          Stock, StockMovement, StockTransfer,
+//                          StockOpname
+//   Phase 7 (Rental)     : Rental, RentalItem, RentalStatusLog
+//   Phase 8 (Invoice)    : Invoice, InvoiceItem, Payment
+//   Phase 9 (Operational): OperationalAssignment,
+//                          OperationalChecklist,
+//                          OperationalChecklistItem,
+//                          OperationalReport, OperationalExpense
+// ============================================================
+
+// ─── Generator ───────────────────────────────────────────────
+generator client {
+  provider        = "prisma-client-js"
+  // Output to node_modules/@prisma/client (default)
+  // Override in future if needed for monorepo split
+  previewFeatures = []
+}
+
+// ─── Datasource ──────────────────────────────────────────────
+datasource db {
+  provider = "postgresql"
+  // Loaded from environment — NEVER hardcode credentials
+  // Compatible with Docker PostgreSQL from Task 2.2.1
+  // Format: postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+  url      = env("DATABASE_URL")
+}
+
+// ─── Models ──────────────────────────────────────────────────
+// No models in this phase.
+// Models will be added incrementally per MASTER_IMPLEMENTATION_PLAN.md.
+// Each model addition will have its own migration file.
